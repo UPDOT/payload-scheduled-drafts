@@ -292,6 +292,7 @@ describe('scheduleDraft', () => {
     const postId = await createDraftPost()
     const request = await requestFor(editor)
     const original = payload.db.findVersions.bind(payload.db)
+    const jobsBefore = (await allPublishJobs()).length
     let changed = false
     const spy = vi.spyOn(payload.db, 'findVersions').mockImplementation(async (args) => {
       const result = await original(args)
@@ -325,7 +326,7 @@ describe('scheduleDraft', () => {
     }
 
     expect(await schedulesFor('posts', postId)).toHaveLength(0)
-    expect(await jobsForSchedule(postId)).toHaveLength(0)
+    expect(await allPublishJobs()).toHaveLength(jobsBefore)
   })
 
   test('rejects an already scheduled document with 409', async () => {
@@ -368,6 +369,7 @@ describe('scheduleDraft', () => {
 
   test('rejects an incomplete draft with 400 naming the field', async () => {
     const postId = await createDraftPost({ content: 'missing title' })
+    const jobsBefore = (await allPublishJobs()).length
 
     await expect(schedulePost({ id: postId })).rejects.toMatchObject({
       message: expect.stringMatching(/title/i),
@@ -375,7 +377,7 @@ describe('scheduleDraft', () => {
     })
 
     expect(await schedulesFor('posts', postId)).toHaveLength(0)
-    expect(await jobsForSchedule(postId)).toHaveLength(0)
+    expect(await allPublishJobs()).toHaveLength(jobsBefore)
   })
 
   test('rejects a document with nothing unpublished with 400', async () => {
