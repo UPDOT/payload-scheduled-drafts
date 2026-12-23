@@ -1,0 +1,8 @@
+.superpowers
+dist
+docs
+bun.lock
+.next
+dev/payload-types.ts
+dev/app/(payload)/admin/importMap.js
+dev/AGENTS.md

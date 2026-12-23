@@ -1,0 +1,43 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+/.idea/*
+!/.idea/runConfigurations
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# next.js
+.next/
+/out/
+
+# production
+/build
+/dist
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# env files
+.env
+.env.*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# databases and uploads
+*.db
+*.db-*
+/dev/media
+/dev/uploads
+dev/payload-types.ts
+dev/AGENTS.md
