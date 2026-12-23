@@ -1,9 +1,9 @@
 name: CI
 
+# Pushes to main run these checks through release.yml, which publishes only when they all pass.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions: {}
 
