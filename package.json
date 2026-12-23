@@ -1,6 +1,6 @@
 {
   "name": "payload-scheduled-drafts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Schedule drafts to publish later in Payload CMS, with locking, pause and an overview",
   "license": "MIT",
   "type": "module",
